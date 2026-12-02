@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoink — Факты и история легенды Geometry Dash</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #F6F4F0;
+      --bg-card: #FFFFFF;
+      --text-main: #232220;
+      --text-muted: #68645E;
+      --accent: #5B7B6A;
+      --accent-soft: #E6EDE9;
+      --warm-sand: #ECE8E1;
+      --border: #E2DDD5;
+      --shadow: 0 10px 30px rgba(35, 34, 32, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Lora', serif;
+      font-weight: 700;
+    }
+
+    /* Шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 244, 240, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Lora', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-left: 24px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    /* Главный блок */
+    .hero {
+      max-width: 1040px;
+      margin: 48px auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 500px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--text-main);
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .photo-frame {
+      background: var(--bg-card);
+      padding: 14px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      background: var(--warm-sand);
+    }
+
+    .photo-caption {
+      padding: 14px 6px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .photo-caption strong {
+      color: var(--text-main);
+    }
+
+    /* Секции */
+    section {
+      max-width: 1040px;
+      margin: 0 auto 72px;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      margin-bottom: 32px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Карточки фактов */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Список главных прохождений */
+    .levels-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--text-main);
+      color: #fff;
+      border-color: var(--text-main);
+    }
+
+    .level-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+    }
+
+    .level-row:last-child {
+      border-bottom: none;
+    }
+
+    .level-info h4 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .level-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .attempts-badge {
+      background: var(--warm-sand);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    /* Галерея */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background: var(--bg-card);
+      padding: 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--warm-sand);
+      display: block;
+    }
+
+    .gallery-item span {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Блок случайного факта */
+    .random-fact-box {
+      background: var(--warm-sand);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .random-fact-box h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .fact-text {
+      max-width: 600px;
+      margin: 18px auto 24px;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-next {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-next:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+      .level-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand"><span class="brand-dot"></span>Zoink</a>
+      <nav>
+        <a href="#facts">Факты</a>
+        <a href="#records">Рекорды</a>
+        <a href="#photos">Фото</a>
+        <a href="#more">Еще факты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <span class="pill">Geometry Dash • Игрок №1</span>
+        <h1>Иэн «Zoink» — человек, который переписал историю GD</h1>
+        <p>
+          Спокойная и уютная подборка фактов о самом результативном слейере современности: 
+          от безумного скачка после Bloodbath до десятков верифицированных топ-демонов.
+        </p>
+        <div class="stats-row">
+          <div class="stat-item">
+            <strong>2008</strong>
+            <span>Год рождения (Канзас)</span>
+          </div>
+          <div class="stat-item">
+            <strong>3× MVP</strong>
+            <span>Игрок года на GD Awards</span>
+          </div>
+          <div class="stat-item">
+            <strong>75 / 75</strong>
+            <span>Весь Main List пройден</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-frame">
+        <img 
+          src="https://nocookie.net" 
+          alt="Zoink"
+          onerror="this.src='https://placehold.co'"
+        />
+        <div class="photo-caption">
+          <strong>Ian (gdzoink)</strong>
+          <span>США, Канзас</span>
+        </div>
+      </div>
